@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seward Park Picnic Potluck</title>
+<link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Gaegu:wght@400;700&family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#2A9D8F;
+  --teal-dark:#1F7A6F;
+  --teal-light:#D5F0EC;
+  --forest:#3B7A57;
+  --cream:#FFFCF7;
+  --warm-cream:#F5F0E8;
+  --ink:#1C1C1C;
+  --ink-soft:#4A4A4A;
+  --warm:#A09488;
+  --paper:#FFFDF8;
+  --peach:#F4A261;
+  --peach-light:#FFF0DD;
+  --coral:#E07B53;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:0.05;
+  background:
+    repeating-linear-gradient(0deg,transparent,transparent 38px,rgba(42,157,143,0.1) 38px,rgba(42,157,143,0.1) 40px),
+    repeating-linear-gradient(90deg,transparent,transparent 78px,rgba(42,157,143,0.07) 78px,rgba(42,157,143,0.07) 80px);
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(circle 2.5px,var(--teal) 100%,transparent 100%) 45px 30px,
+    radial-gradient(circle 2px,var(--peach) 100%,transparent 100%) 130px 70px,
+    radial-gradient(circle 2.5px,var(--coral) 100%,transparent 100%) 220px 40px,
+    radial-gradient(circle 2px,var(--teal) 100%,transparent 100%) 350px 90px,
+    radial-gradient(circle 2px,var(--forest) 100%,transparent 100%) 90px 140px,
+    radial-gradient(circle 2.5px,var(--peach) 100%,transparent 100%) 280px 120px;
+  background-size:500px 180px;
+  opacity:0.15;
+}
+
+/* ---- HERO ---- */
+.hero{background:var(--teal);position:relative;overflow:hidden;}
+.hero-bar{
+  background:var(--ink);padding:10px 20px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+}
+.hero-bar .les{font-family:'Gaegu',cursive;font-size:15px;font-weight:700;color:var(--peach);letter-spacing:1px;}
+.hero-bar .date{
+  font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;
+  color:var(--ink);background:var(--peach);
+  padding:4px 14px;border-radius:20px;letter-spacing:1px;
+}
+.hero-main{padding:48px 20px 52px;text-align:center;position:relative;z-index:1;}
+.hero-intro{
+  font-family:'Caveat',cursive;font-size:clamp(18px,4vw,26px);
+  color:rgba(255,255,255,0.8);margin-bottom:6px;
+}
+.hero h1{
+  font-family:'Lilita One',sans-serif;
+  font-size:clamp(34px,9vw,78px);
+  color:#fff;line-height:0.95;text-transform:uppercase;
+  text-shadow:4px 4px 0 rgba(0,0,0,0.15);
+  margin-bottom:10px;
+}
+.hero h1 .peach{color:var(--peach-light);}
+.hero .tagline{
+  font-family:'Caveat',cursive;font-size:clamp(20px,5vw,34px);
+  color:var(--peach-light);margin-bottom:14px;
+}
+.hero-presented{
+  font-family:'Gaegu',cursive;font-size:clamp(13px,2.8vw,17px);
+  color:rgba(255,255,255,0.75);font-weight:700;
+  display:inline-block;
+  background:rgba(0,0,0,0.15);padding:6px 20px;border-radius:30px;
+}
+
+.doodle{position:absolute;font-size:36px;opacity:0.18;animation:bob 5s ease-in-out infinite;}
+.d1{top:12%;left:4%;animation-delay:0s;}
+.d2{top:55%;left:7%;animation-delay:1s;font-size:30px;}
+.d3{top:18%;right:5%;animation-delay:0.5s;}
+.d4{top:60%;right:4%;animation-delay:1.5s;font-size:32px;}
+.d5{top:38%;left:14%;animation-delay:2s;font-size:26px;}
+.d6{top:42%;right:11%;animation-delay:0.8s;font-size:30px;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-10px) rotate(6deg);}}
+
+.hero-wave{position:absolute;bottom:-2px;left:0;right:0;overflow:hidden;height:36px;}
+.hero-wave svg{width:100%;height:36px;display:block;}
+
+.container{max-width:800px;margin:0 auto;padding:0 20px;}
+
+/* ---- MANIFESTO ---- */
+.manifesto{padding:48px 0 40px;text-align:center;}
+.manifesto h2{
+  font-family:'Lilita One',sans-serif;font-size:clamp(22px,5vw,34px);
+  color:var(--teal);margin-bottom:20px;line-height:1.2;
+}
+.body-text{font-size:17px;line-height:1.8;color:var(--ink-soft);max-width:620px;margin:0 auto;}
+.body-text strong{color:var(--ink);}
+
+/* ---- DETAILS ---- */
+.details-strip{
+  background:var(--ink);padding:32px 20px;
+  border-top:5px solid var(--peach);border-bottom:5px solid var(--peach);
+}
+.details-inner{max-width:800px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.detail-card{
+  background:var(--teal);border:3px solid var(--peach);border-radius:18px;
+  padding:22px 16px;text-align:center;transition:transform 0.2s;
+}
+.detail-card:hover{transform:translateY(-4px) rotate(1deg);}
+.detail-card .emoji{font-size:28px;margin-bottom:6px;}
+.detail-card .lbl{font-family:'Gaegu',cursive;font-size:15px;font-weight:700;color:rgba(255,255,255,0.65);margin-bottom:2px;}
+.detail-card .val{font-family:'Lilita One',sans-serif;font-size:clamp(14px,2.8vw,19px);color:#fff;line-height:1.2;}
+.detail-card .val small{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;display:block;margin-top:2px;color:rgba(255,255,255,0.7);}
+
+/* ---- MAP ---- */
+.map-section{padding:44px 0;}
+.map-section h2{font-family:'Lilita One',sans-serif;font-size:clamp(22px,5vw,32px);color:var(--ink);margin-bottom:4px;}
+.map-section .sub{font-family:'Caveat',cursive;font-size:20px;color:var(--warm);margin-bottom:16px;}
+.map-wrap{border:4px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);}
+.map-wrap iframe{display:block;width:100%;height:340px;border:none;}
+
+/* ---- BRING ---- */
+.bring{background:var(--teal-light);border-top:4px solid var(--teal);border-bottom:4px solid var(--teal);padding:44px 20px;}
+.bring-inner{max-width:800px;margin:0 auto;}
+.bring h2{font-family:'Lilita One',sans-serif;font-size:clamp(22px,5vw,32px);color:var(--ink);margin-bottom:20px;text-align:center;}
+.bring-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.bring-card{
+  background:var(--paper);border:3px solid var(--ink);border-radius:16px;
+  padding:18px;box-shadow:4px 4px 0 var(--ink);transition:transform 0.15s;
+}
+.bring-card:hover{transform:rotate(-1deg);}
+.bring-card .bc-icon{font-size:24px;margin-bottom:6px;}
+.bring-card .bc-title{font-family:'Lilita One',sans-serif;font-size:14px;color:var(--teal-dark);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.bring-card p{font-size:13px;line-height:1.55;color:var(--ink-soft);}
+.bring-card.highlight{border-color:var(--coral);background:#FFF0E8;}
+.bring-card.highlight .bc-title{color:var(--coral);}
+
+/* ---- RSVP ---- */
+.rsvp-section{padding:52px 0 20px;}
+.rsvp-section .section-header{text-align:center;margin-bottom:8px;}
+.rsvp-section .section-header h2{font-family:'Lilita One',sans-serif;font-size:clamp(24px,5vw,40px);color:var(--teal);margin-bottom:4px;}
+.rsvp-section .section-header p{font-family:'Caveat',cursive;font-size:20px;color:var(--warm);}
+
+.rsvp-card{
+  background:var(--paper);border:4px solid var(--ink);border-radius:20px;
+  padding:36px 28px;box-shadow:6px 6px 0 var(--ink);margin:24px 0 12px;
+  text-align:center;
+}
+.rsvp-emoji{font-size:40px;margin-bottom:10px;}
+.rsvp-card h3{font-family:'Lilita One',sans-serif;font-size:24px;margin-bottom:10px;color:var(--ink);}
+.rsvp-card p{font-size:16px;line-height:1.6;color:var(--ink-soft);max-width:480px;margin:0 auto 20px;}
+.rsvp-btn{
+  display:inline-block;
+  font-family:'Lilita One',sans-serif;font-size:22px;color:#fff;
+  background:var(--teal);border:3px solid var(--ink);border-radius:16px;
+  padding:16px 48px;cursor:pointer;box-shadow:5px 5px 0 var(--ink);
+  transition:all 0.15s;text-transform:uppercase;letter-spacing:1px;
+  text-decoration:none;
+}
+.rsvp-btn:hover{transform:translateY(-3px);box-shadow:7px 7px 0 var(--ink);background:var(--teal-dark);}
+.rsvp-btn:active{transform:translateY(2px);box-shadow:2px 2px 0 var(--ink);}
+.rsvp-note{
+  margin-top:14px;font-family:'Gaegu',cursive;font-size:15px;font-weight:700;color:var(--warm);
+}
+
+/* ---- JUNK FOOD ---- */
+.junkfood{max-width:800px;margin:0 auto;padding:0 20px 52px;text-align:center;}
+.junkfood-card{
+  background:var(--peach-light);border:3px solid var(--ink);border-radius:20px;
+  padding:24px 28px;box-shadow:5px 5px 0 var(--ink);
+}
+.junkfood-card .jf-emoji{font-size:32px;margin-bottom:6px;}
+.junkfood-card h3{font-family:'Lilita One',sans-serif;font-size:20px;color:var(--ink);margin-bottom:8px;}
+.junkfood-card p{font-size:15px;line-height:1.6;color:var(--ink-soft);max-width:560px;margin:0 auto;}
+.junkfood-card p strong{color:var(--coral);}
+
+/* ---- FOOTER ---- */
+footer{background:var(--ink);border-top:5px solid var(--peach);padding:32px 20px;text-align:center;}
+footer .big{font-family:'Lilita One',sans-serif;font-size:clamp(20px,5vw,36px);color:#fff;text-transform:uppercase;}
+footer .big .peach{color:var(--peach);}
+footer .note{font-family:'Gaegu',cursive;font-size:17px;font-weight:700;color:rgba(255,255,255,0.4);margin-top:8px;}
+.footer-stripe{height:10px;display:flex;}
+.footer-stripe div{flex:1;}
+
+.reveal{opacity:0;transform:translateY(25px);transition:opacity 0.5s ease,transform 0.5s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:650px){
+  .details-inner{grid-template-columns:1fr;}
+  .bring-grid{grid-template-columns:1fr;}
+  .hero-bar{justify-content:center;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-bar">
+    <span class="les">Lower East Side, NYC</span>
+    <span class="date">SAT MAY 2ND &bull; 5 – 7 PM</span>
+  </div>
+  <div class="hero-main">
+    <div class="hero-intro">Introducing the</div>
+    <h1>Seward Park<br><span class="peach">Picnic Potluck</span></h1>
+    <div class="tagline">Come hungry. Leave neighbors.</div>
+    <div class="hero-presented">Presented by a kid who likes organizing potlucks and creating community</div>
+  </div>
+  <span class="doodle d1">&#127835;</span>
+  <span class="doodle d2">&#127846;</span>
+  <span class="doodle d3">&#129386;</span>
+  <span class="doodle d4">&#127836;</span>
+  <span class="doodle d5">&#127813;</span>
+  <span class="doodle d6">&#129474;</span>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 36" preserveAspectRatio="none">
+      <path d="M0,18 C240,42 480,-6 720,18 C960,42 1200,-6 1440,18 L1440,36 L0,36 Z" fill="#FFFCF7"/>
+    </svg>
+  </div>
+</header>
+
+<section class="container manifesto reveal">
+  <h2>This Is the Start of Something</h2>
+  <p class="body-text">
+    The Lower East Side has always been a place where people arrive and make it home — some of our families have been here for generations, and some of us just got here. No matter when you showed up, <strong>what dish would you bring to introduce yourself?</strong>
+  </p>
+  <p class="body-text" style="margin-top:14px;">
+    We hope this is the beginning of a movement right here at Seward Park — a series of gatherings to share foods of all kinds, celebrate where we come from, and get to know the people we share these buildings with. This is the first one. Hopefully not the last.
+  </p>
+</section>
+
+<div class="details-strip">
+  <div class="details-inner reveal">
+    <div class="detail-card">
+      <div class="emoji">&#128197;</div>
+      <div class="lbl">When</div>
+      <div class="val">Saturday, May 2nd<br>5:00 – 7:00 PM</div>
+    </div>
+    <div class="detail-card">
+      <div class="emoji">&#127752;</div>
+      <div class="lbl">Where</div>
+      <div class="val">Rainbow Park<small>Between Buildings 1 &amp; 2</small></div>
+    </div>
+    <div class="detail-card">
+      <div class="emoji">&#127869;&#65039;</div>
+      <div class="lbl">What</div>
+      <div class="val">Your Heritage<br>on a Plate</div>
+    </div>
+  </div>
+</div>
+
+<section class="container map-section reveal">
+  <h2>Right in Your Backyard</h2>
+  <div class="sub">Steps from your building. No excuses.</div>
+  <div class="map-wrap">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1659.9193505318958!2d-73.9857713012806!3d40.7158592207878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sus!4v1775520574251!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<section class="bring">
+  <div class="bring-inner reveal">
+    <h2>What to Bring</h2>
+    <div class="bring-grid">
+      <div class="bring-card">
+        <div class="bc-icon">&#127858;</div>
+        <div class="bc-title">Your Dish</div>
+        <p>A shareable main, side, dessert, or drink that represents you and your family. Enough to share with neighbors!</p>
+      </div>
+      <div class="bring-card">
+        <div class="bc-icon">&#127860;</div>
+        <div class="bc-title">Plates & Cups</div>
+        <p>Bring utensils for your dish, plus your own plates, forks, and cups. Let's keep it easy.</p>
+      </div>
+      <div class="bring-card highlight">
+        <div class="bc-icon">&#9728;&#65039; &#129524;</div>
+        <div class="bc-title">Sun & Seating</div>
+        <p>Bring a blanket or chairs to sit on, and don't forget sun protection — hat, umbrella, sunscreen. It's May!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container rsvp-section" id="rsvp">
+  <div class="section-header reveal">
+    <h2>RSVP &amp; Tell Us What You're Bringing!</h2>
+    <p>Let us know you're coming so we can plan the best potluck ever.</p>
+  </div>
+  <div class="rsvp-card reveal">
+    <div class="rsvp-emoji">&#127881; &#127835; &#127752;</div>
+    <h3>Save Your Spot</h3>
+    <p>Fill out the quick form to RSVP and let us know what dish you're bringing. It only takes a minute!</p>
+    <a href="https://forms.gle/Rn8BqybQxT6imyrU6" target="_blank" rel="noopener" class="rsvp-btn">RSVP Now!</a>
+    <div class="rsvp-note">The form will open in a new tab.</div>
+  </div>
+</section>
+
+<div class="junkfood">
+  <div class="junkfood-card reveal">
+    <div class="jf-emoji">&#127839; &#127871; &#129380;</div>
+    <h3>No Time? No Dish? No Problem.</h3>
+    <p>Target, Trader Joe's, and Lidl are also part of our modern-day history — <strong>we happily accept junk food!</strong> Grab some chips, a tub of hummus, a bag of cookies — whatever you've got. The point is showing up.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="big">See you at <span class="peach">the park!</span></div>
+  <p class="note">Built with love from the Lower East Side.</p>
+</footer>
+<div class="footer-stripe">
+  <div style="background:var(--teal)"></div>
+  <div style="background:var(--peach)"></div>
+  <div style="background:var(--teal)"></div>
+  <div style="background:var(--peach)"></div>
+  <div style="background:var(--teal)"></div>
+  <div style="background:var(--peach)"></div>
+</div>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
