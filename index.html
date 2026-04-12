@@ -51,11 +51,11 @@ body::after{
   background:var(--ink);padding:10px 20px;
   display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
 }
-.hero-bar .les{font-family:'Gaegu',cursive;font-size:15px;font-weight:700;color:var(--peach);letter-spacing:1px;}
 .hero-bar .date{
-  font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;
+  font-family:'Lilita One',sans-serif;font-size:clamp(16px,3.5vw,22px);font-weight:700;
   color:var(--ink);background:var(--peach);
-  padding:4px 14px;border-radius:20px;letter-spacing:1px;
+  padding:8px 24px;border-radius:20px;letter-spacing:1px;
+  text-align:center;width:100%;
 }
 .hero-main{padding:48px 20px 52px;text-align:center;position:relative;z-index:1;}
 .hero-intro{
@@ -193,6 +193,21 @@ footer .note{font-family:'Gaegu',cursive;font-size:17px;font-weight:700;color:rg
 .reveal{opacity:0;transform:translateY(25px);transition:opacity 0.5s ease,transform 0.5s ease;}
 .reveal.visible{opacity:1;transform:translateY(0);}
 
+/* ---- INFO BOXES ---- */
+.info-boxes{max-width:800px;margin:0 auto;padding:0 20px 20px;display:flex;flex-direction:column;gap:14px;}
+.info-box{
+  border:3px solid var(--ink);border-radius:16px;
+  padding:18px 22px;box-shadow:4px 4px 0 var(--ink);
+  display:flex;gap:14px;align-items:flex-start;
+}
+.info-box.allergy{background:#FFF8E1;border-color:var(--coral);}
+.info-box.access{background:#E8F5E9;border-color:var(--forest);}
+.info-box .ib-icon{font-size:26px;flex-shrink:0;margin-top:2px;}
+.info-box .ib-label{font-family:'Lilita One',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.info-box.allergy .ib-label{color:var(--coral);}
+.info-box.access .ib-label{color:var(--forest);}
+.info-box p{font-size:13px;line-height:1.55;color:var(--ink-soft);}
+
 @media(max-width:650px){
   .details-inner{grid-template-columns:1fr;}
   .bring-grid{grid-template-columns:1fr;}
@@ -204,7 +219,6 @@ footer .note{font-family:'Gaegu',cursive;font-size:17px;font-weight:700;color:rg
 
 <header class="hero">
   <div class="hero-bar">
-    <span class="les">Lower East Side, NYC</span>
     <span class="date">SAT MAY 2ND &bull; 5 – 7 PM</span>
   </div>
   <div class="hero-main">
@@ -229,10 +243,10 @@ footer .note{font-family:'Gaegu',cursive;font-size:17px;font-weight:700;color:rg
 <section class="container manifesto reveal">
   <h2>This Is the Start of Something</h2>
   <p class="body-text">
-    The Lower East Side has always been a place where people arrive and make it home — some of our families have been here for generations, and some of us just got here. No matter when you showed up, <strong>what dish would you bring to introduce yourself?</strong>
+    We hope this is the beginning of a movement right here at Seward Park — a series of gatherings to share foods of all kinds, celebrate where we come from, and get to know the people we share these buildings with. This is the first one. Hopefully not the last.
   </p>
   <p class="body-text" style="margin-top:14px;">
-    We hope this is the beginning of a movement right here at Seward Park — a series of gatherings to share foods of all kinds, celebrate where we come from, and get to know the people we share these buildings with. This is the first one. Hopefully not the last.
+    The Lower East Side has always been a place where people arrive and make it home — some of our families have been here for generations, and some of us just got here. No matter when you showed up, <strong>what dish would you bring to introduce yourself?</strong>
   </p>
 </section>
 
@@ -246,15 +260,23 @@ footer .note{font-family:'Gaegu',cursive;font-size:17px;font-weight:700;color:rg
     <div class="detail-card">
       <div class="emoji">&#127752;</div>
       <div class="lbl">Where</div>
-      <div class="val">Rainbow Park<small>Between Buildings 1 &amp; 2</small></div>
+      <div class="val">Rainbow Playground<small>Between Buildings 1 &amp; 2</small></div>
     </div>
     <div class="detail-card">
       <div class="emoji">&#127869;&#65039;</div>
       <div class="lbl">What</div>
-      <div class="val">Your Heritage<br>on a Plate</div>
+      <div class="val">Potluck on<br>the Grass</div>
     </div>
   </div>
 </div>
+
+<section class="container map-section reveal">
+  <h2>Right in Your Backyard</h2>
+  <div class="sub">Rainbow Playground · Between Buildings 1 &amp; 2</div>
+  <div class="map-wrap">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1659.9193505318958!2d-73.9857713012806!3d40.7158592207878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sus!4v1775520574251!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
 
 <section class="bring">
   <div class="bring-inner reveal">
@@ -268,12 +290,28 @@ footer .note{font-family:'Gaegu',cursive;font-size:17px;font-weight:700;color:rg
       <div class="bring-card">
         <div class="bc-icon">&#127860;</div>
         <div class="bc-title">Plates & Cups</div>
-        <p>Bring utensils for your dish, plus your own plates, forks, and cups. Let's keep it easy.</p>
+        <p>Bring a serving utensil for your dish, and plate, cutlery and cups for your own family.</p>
       </div>
       <div class="bring-card highlight">
         <div class="bc-icon">&#9728;&#65039; &#129524;</div>
         <div class="bc-title">Sun & Seating</div>
-        <p>Bring a blanket or chairs to sit on, and don't forget sun protection — hat, umbrella, sunscreen. It's May!</p>
+        <p>Bring a blanket or chairs to sit on. Remember, there is no shade between Buildings 1 &amp; 2!</p>
+      </div>
+    </div>
+    <div class="info-boxes" style="padding:20px 0 0;">
+      <div class="info-box allergy reveal">
+        <div class="ib-icon">⚠️</div>
+        <div>
+          <div class="ib-label">Info on Allergies</div>
+          <p>Please remember to label any dishes that contain nuts. If you have an allergy, please remember to ask and check — potlucks mean no guarantees!</p>
+        </div>
+      </div>
+      <div class="info-box access reveal">
+        <div class="ib-icon">♿</div>
+        <div>
+          <div class="ib-label">Info on Accommodations</div>
+          <p>For questions about mobility and accessibility, please contact management.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -281,13 +319,11 @@ footer .note{font-family:'Gaegu',cursive;font-size:17px;font-weight:700;color:rg
 
 <section class="container rsvp-section" id="rsvp">
   <div class="section-header reveal">
-    <h2>RSVP &amp; Tell Us What You're Bringing!</h2>
+    <h2>RSVP to Help Me Plan!</h2>
     <p>Let us know you're coming so we can plan the best potluck ever.</p>
   </div>
   <div class="rsvp-card reveal">
     <div class="rsvp-emoji">&#127881; &#127835; &#127752;</div>
-    <h3>Save Your Spot</h3>
-    <p>Fill out the quick form to RSVP and let us know what dish you're bringing. It only takes a minute!</p>
     <a href="https://forms.gle/Rn8BqybQxT6imyrU6" target="_blank" rel="noopener" class="rsvp-btn">RSVP Now!</a>
     <div class="rsvp-note">The form will open in a new tab.</div>
   </div>
@@ -302,7 +338,7 @@ footer .note{font-family:'Gaegu',cursive;font-size:17px;font-weight:700;color:rg
 </div>
 
 <footer>
-  <div class="big">See you at <span class="peach">the park!</span></div>
+  <div class="big">See you at the best <span class="peach">picnic potluck</span> ever!</div>
   <p class="note">Built with love from the Lower East Side.</p>
 </footer>
 <div class="footer-stripe">
