@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decisions of Hon. Ariel D. Chesler — searchable database</title>
+<style>
+:root{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#1a1a1a; --muted:#5f6672; --faint:#8b929c;
+  --line:#e3e2de; --accent:#7a2e2e; --accent-soft:#f4ecec;
+  --chip:#f1f0ec; --ok:#2f6b4f; --warn:#8a5a1b; --bad:#8c2f2f;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15171a; --panel:#1c1f23; --ink:#e9e8e4; --muted:#a2a8b2; --faint:#7b828c;
+    --line:#2c3036; --accent:#d98b8b; --accent-soft:#2a2022;
+    --chip:#24282d; --ok:#79c39c; --warn:#d9ab6b; --bad:#e08b8b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1c1f23; --ink:#e9e8e4; --muted:#a2a8b2; --faint:#7b828c;
+  --line:#2c3036; --accent:#d98b8b; --accent-soft:#2a2022;
+  --chip:#24282d; --ok:#79c39c; --warn:#d9ab6b; --bad:#e08b8b;
+}
+:root[data-theme="light"]{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#1a1a1a; --muted:#5f6672; --faint:#8b929c;
+  --line:#e3e2de; --accent:#7a2e2e; --accent-soft:#f4ecec;
+  --chip:#f1f0ec; --ok:#2f6b4f; --warn:#8a5a1b; --bad:#8c2f2f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
+
+header.masthead{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:22px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,4.4vw,38px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:15px;max-width:70ch}
+.bio{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bio span{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px;color:var(--muted)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:22px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em}
+.stat small{color:var(--faint);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em}
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:26px 0 18px}
+.tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);
+  font:inherit;font-weight:600;font-size:15px;padding:9px 14px;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+input[type="search"]{
+  flex:1 1 280px;min-width:0;background:var(--panel);color:var(--ink);
+  border:1px solid var(--line);border-radius:8px;padding:11px 13px;font:inherit;
+}
+input[type="search"]:focus{outline:2px solid var(--accent);outline-offset:-1px}
+select{background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:10px 11px;font:inherit;font-size:14px}
+.count{color:var(--faint);font-size:13.5px;margin-left:auto;white-space:nowrap}
+
+.facets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.facet{background:var(--panel);border:1px solid var(--line);border-radius:999px;
+  padding:5px 12px;font-size:13px;color:var(--muted);cursor:pointer;font-family:inherit}
+.facet[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.facet[aria-pressed="true"]{color:#15171a}}
+
+ol.results{list-style:none}
+li.item{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:14px 16px;margin-bottom:9px}
+li.item:hover{border-color:var(--faint)}
+.row1{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.title{font-size:16.5px;font-weight:650;letter-spacing:-.01em}
+.title a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.title a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+.yr{color:var(--faint);font-variant-numeric:tabular-nums;font-size:14px;font-weight:600}
+.cite{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--muted)}
+.meta{margin-top:7px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:11.5px;background:var(--chip);border:1px solid var(--line);
+  border-radius:5px;padding:2px 8px;color:var(--muted)}
+.tag.rep{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.tag.affirmed{color:var(--ok);border-color:var(--ok)}
+.tag.reversed,.tag.modified{color:var(--bad);border-color:var(--bad)}
+.tag.vacated,.tag.dismissed{color:var(--warn);border-color:var(--warn)}
+.excerpt{margin-top:9px;font-size:14px;color:var(--muted);border-left:2px solid var(--line);padding-left:11px}
+mark{background:rgba(217,171,107,.35);color:inherit;border-radius:2px;padding:0 1px}
+.empty{text-align:center;color:var(--faint);padding:50px 20px}
+
+details.notes{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.notes summary{cursor:pointer;font-weight:650;padding:14px 0;font-size:15px}
+details.notes .body{padding-bottom:16px;font-size:14.5px;color:var(--muted)}
+details.notes h3{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:16px 0 6px}
+details.notes ul{margin:0 0 0 20px}
+details.notes li{margin-bottom:5px}
+details.notes a{color:var(--accent)}
+footer{margin-top:30px;color:var(--faint);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="kicker">New York Official Reports · searchable index</div>
+  <h1 id="judge-name"></h1>
+  <p class="sub" id="judge-sub"></p>
+  <div class="bio" id="judge-bio"></div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tab-decisions" aria-selected="true">Decisions</button>
+  <button class="tab" role="tab" id="tab-appeals" aria-selected="false">Appellate history</button>
+</div>
+
+<div id="panel-decisions">
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search captions, citations, years…" autocomplete="off">
+    <select id="sort">
+      <option value="new">Newest first</option>
+      <option value="old">Oldest first</option>
+      <option value="az">Caption A–Z</option>
+    </select>
+    <span class="count" id="count-d"></span>
+  </div>
+  <div class="facets" id="facets-d"></div>
+  <ol class="results" id="list-d"></ol>
+</div>
+
+<div id="panel-appeals" class="hidden">
+  <div class="controls">
+    <input type="search" id="qa" placeholder="Search appellate decisions…" autocomplete="off">
+    <select id="sorta">
+      <option value="new">Newest first</option>
+      <option value="old">Oldest first</option>
+      <option value="az">Caption A–Z</option>
+    </select>
+    <span class="count" id="count-a"></span>
+  </div>
+  <div class="facets" id="facets-a"></div>
+  <ol class="results" id="list-a"></ol>
+</div>
+
+<details class="notes">
+  <summary>Coverage, sources and how to read these records</summary>
+  <div class="body" id="notes-body"></div>
+</details>
+
+<footer id="footer"></footer>
+</div>
+
+<script id="dataset" type="application/json">__DATA__</script>
+<script>
+(function () {
+  "use strict";
+  const DATA = JSON.parse(document.getElementById("dataset").textContent);
+  const $ = (id) => document.getElementById(id);
+
+  // ---- header ------------------------------------------------------------
+  const J = DATA.judge, M = DATA.meta;
+  $("judge-name").textContent = "Decisions of Hon. " + J.name;
+  $("judge-sub").textContent =
+    "Every decision by Judge " + J.name + " that appears in the New York Official " +
+    "Reports slip-opinion service — " + M.decision_count + " decisions from " +
+    DATA.decisions[DATA.decisions.length - 1].year + " to " + DATA.decisions[0].year +
+    ", plus the " + M.appeal_count + " Appellate Division decisions that reviewed his orders.";
+  $("judge-bio").innerHTML = [
+    J.court + ", " + J.county,
+    J.current_status + " · term " + J.term_start + "–" + J.term_end,
+    J.years_on_bench + " years on the bench",
+    "Index snapshot " + M.index_snapshot,
+  ].map((t) => "<span>" + esc(t) + "</span>").join("");
+
+  $("stats").innerHTML = [
+    [M.decision_count, "decisions indexed"],
+    [M.published_count, "published"],
+    [M.nyscef_count, "NYSCEF"],
+    [M.officially_reported_count, "officially reported"],
+    [M.appeal_count, "appeals reviewed"],
+  ].map(([n, l]) => "<div class='stat'><b>" + n + "</b><small>" + l + "</small></div>").join("");
+
+  // ---- search index ------------------------------------------------------
+  DATA.decisions.forEach((d) => {
+    d._hay = [d.title, d.slip_op, d.year, d.category, d.bench_inferred,
+              d.officially_reported ? "reported" : "unreported (U)",
+              d.text || ""].join(" ").toLowerCase();
+  });
+  DATA.appeals.forEach((a) => {
+    a._hay = [a.case_name, a.citation, a.docket, a.disposition,
+              (a.date_filed || "").slice(0, 4), a.reviewed_order_date,
+              a.excerpt || ""].join(" ").toLowerCase();
+  });
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function terms(q) {
+    return q.toLowerCase().split(/\s+/).filter(Boolean);
+  }
+  function matches(hay, ts) {
+    return ts.every((t) => hay.includes(t));
+  }
+  function highlight(text, ts) {
+    let out = esc(text);
+    ts.forEach((t) => {
+      if (t.length < 2) return;
+      out = out.replace(
+        new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"),
+        "<mark>$1</mark>");
+    });
+    return out;
+  }
+
+  // ---- facets ------------------------------------------------------------
+  const state = { d: new Set(), a: new Set() };
+
+  const decisionFacets = [
+    ["published", "Published", (d) => d.category === "published"],
+    ["nyscef", "NYSCEF", (d) => d.category === "nyscef"],
+    ["reported", "Officially reported", (d) => d.officially_reported],
+    ["unreported", "Unreported (U)", (d) => !d.officially_reported],
+    ["anon", "Anonymized caption", (d) => d.anonymized_caption],
+    ["named", "Named parties", (d) => !d.anonymized_caption],
+  ];
+  const years = [...new Set(DATA.decisions.map((d) => d.year))].sort((a, b) => b - a);
+  years.forEach((y) => decisionFacets.push(["y" + y, String(y), (d) => d.year === y]));
+
+  const dispositions = [...new Set(DATA.appeals.map((a) => a.disposition).filter(Boolean))];
+  const appealFacets = dispositions.map((v) => [v, cap(v), (a) => a.disposition === v]);
+  appealFacets.push(["unknown", "Not classified", (a) => !a.disposition]);
+  const ayears = [...new Set(DATA.appeals.map((a) => (a.date_filed || "").slice(0, 4)))]
+    .filter(Boolean).sort().reverse();
+  ayears.forEach((y) =>
+    appealFacets.push(["y" + y, y, (a) => (a.date_filed || "").startsWith(y)]));
+
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  function renderFacets(el, defs, key, rerender) {
+    el.innerHTML = "";
+    defs.forEach(([id, label]) => {
+      const b = document.createElement("button");
+      b.className = "facet";
+      b.textContent = label;
+      b.setAttribute("aria-pressed", state[key].has(id) ? "true" : "false");
+      b.onclick = () => {
+        state[key].has(id) ? state[key].delete(id) : state[key].add(id);
+        b.setAttribute("aria-pressed", state[key].has(id) ? "true" : "false");
+        rerender();
+      };
+      el.appendChild(b);
+    });
+  }
+
+  // Facets within a group are OR'd; groups are AND'd, so "2024 + Published"
+  // narrows while "2024 + 2023" widens.
+  function applyFacets(items, defs, selected) {
+    if (!selected.size) return items;
+    const groups = { flag: [], year: [] };
+    defs.forEach(([id, , test]) => {
+      if (!selected.has(id)) return;
+      (id.startsWith("y") && /^y\d{4}$/.test(id) ? groups.year : groups.flag).push(test);
+    });
+    return items.filter((it) =>
+      (!groups.flag.length || groups.flag.some((t) => t(it))) &&
+      (!groups.year.length || groups.year.some((t) => t(it))));
+  }
+
+  function sortItems(items, mode, dateKey, nameKey) {
+    const s = items.slice();
+    if (mode === "az") s.sort((a, b) => a[nameKey].localeCompare(b[nameKey]));
+    else s.sort((a, b) => {
+      const c = String(b[dateKey]).localeCompare(String(a[dateKey]));
+      return mode === "old" ? -c : c;
+    });
+    return s;
+  }
+
+  // ---- rendering ---------------------------------------------------------
+  function renderDecisions() {
+    const ts = terms($("q").value);
+    let items = applyFacets(DATA.decisions, decisionFacets, state.d)
+      .filter((d) => matches(d._hay, ts));
+    items = sortItems(items, $("sort").value, "year", "title");
+
+    $("count-d").textContent = items.length + " of " + DATA.decisions.length;
+    $("list-d").innerHTML = items.length ? items.map((d) => {
+      const tags = [
+        "<span class='tag'>" + (d.category === "nyscef" ? "NYSCEF" : "Published") + "</span>",
+        d.officially_reported
+          ? "<span class='tag rep'>Officially reported</span>"
+          : "<span class='tag'>Unreported (U)</span>",
+        d.anonymized_caption ? "<span class='tag'>Anonymized caption</span>" : "",
+        d.bench_inferred ? "<span class='tag'>" + esc(d.bench_inferred) + "</span>" : "",
+      ].join("");
+      return "<li class='item'>" +
+        "<div class='row1'><span class='yr'>" + d.year + "</span>" +
+        "<span class='title'><a href='" + esc(d.url) + "' target='_blank' rel='noopener'>" +
+        highlight(d.title, ts) + "</a></span>" +
+        "<span class='cite'>" + highlight(d.slip_op || "", ts) + "</span></div>" +
+        "<div class='meta'>" + tags + "</div>" +
+        (d.text ? "<div class='excerpt'>" + highlight(d.text, ts) + "</div>" : "") +
+        "</li>";
+    }).join("") : "<div class='empty'>No decisions match those filters.</div>";
+  }
+
+  function renderAppeals() {
+    const ts = terms($("qa").value);
+    let items = applyFacets(DATA.appeals, appealFacets, state.a)
+      .filter((a) => matches(a._hay, ts));
+    items = sortItems(items, $("sorta").value, "date_filed", "case_name");
+
+    $("count-a").textContent = items.length + " of " + DATA.appeals.length;
+    $("list-a").innerHTML = items.length ? items.map((a) => {
+      const disp = a.disposition
+        ? "<span class='tag " + a.disposition.split(" ").pop() + "'>" + cap(a.disposition) + "</span>"
+        : "<span class='tag'>See decision</span>";
+      const url = a.official_url || a.courtlistener_url;
+      return "<li class='item'>" +
+        "<div class='row1'><span class='yr'>" + (a.date_filed || "").slice(0, 4) + "</span>" +
+        "<span class='title'><a href='" + esc(url) + "' target='_blank' rel='noopener'>" +
+        highlight(a.case_name, ts) + "</a></span>" +
+        "<span class='cite'>" + highlight(a.citation || "", ts) + "</span></div>" +
+        "<div class='meta'>" + disp +
+          "<span class='tag'>App. Div., 1st Dept.</span>" +
+          (a.reviewed_order_date
+            ? "<span class='tag'>Order of " + esc(a.reviewed_order_date) + "</span>" : "") +
+        "</div>" +
+        (a.excerpt ? "<div class='excerpt'>" + highlight(a.excerpt, ts) + "</div>" : "") +
+        "</li>";
+    }).join("") : "<div class='empty'>No appeals match those filters.</div>";
+  }
+
+  // ---- notes -------------------------------------------------------------
+  $("notes-body").innerHTML =
+    "<p>" + esc(M.coverage_note) + "</p>" +
+    "<h3>What each record is</h3><ul>" +
+    "<li><b>Published</b> — a decision written to the New York Official Reports " +
+      "slip-opinion service. <b>Officially reported</b> decisions (the 2xxxx " +
+      "slip-opinion series) are selected for print publication in Miscellaneous " +
+      "Reports 3d; the rest carry a “(U)” suffix and are unreported.</li>" +
+    "<li><b>NYSCEF</b> — a decision posted through the e-filing system and " +
+      "assigned a 3xxxx(U) slip-opinion number. Scrutinize excludes these from " +
+      "publication-rate statistics; they are included here.</li>" +
+    "<li><b>Anonymized caption</b> — the caption uses party initials, the Official " +
+      "Reports convention for matrimonial and Family Court matters.</li>" +
+    "<li><b>Bench</b> — derived from the judge’s documented assignment history " +
+      "(see below), not stated on the individual record.</li>" +
+    "<li><b>Appellate history</b> — Appellate Division decisions whose text names " +
+      "“" + esc(J.name) + ", J.” as the judge below. Dispositions are read from the " +
+      "First Department’s standard phrasing; where a decision both modified and " +
+      "affirmed in part, the record says “See decision” rather than guess.</li>" +
+    "</ul>" +
+    "<h3>Assignment history</h3><ul>" +
+    J.assignment_history.map((a) =>
+      "<li>" + a.from.slice(0, 4) + "–" + (a.to ? a.to.slice(0, 4) : "present") +
+      ": " + esc(a.court) + "</li>").join("") +
+    "</ul>" +
+    "<h3>Sources</h3><ul>" +
+    M.sources.map((s) =>
+      "<li><a href='" + esc(s.url) + "' target='_blank' rel='noopener'>" + esc(s.name) +
+      "</a> — " + esc(s.role) + "</li>").join("") +
+    "</ul>" +
+    "<p style='margin-top:14px'>Full text is not reproduced here: the canonical text " +
+    "of every decision lives on nycourts.gov and each caption links straight to it. " +
+    "Excerpts shown are search snippets from CourtListener.</p>";
+
+  $("footer").innerHTML =
+    "Index snapshot " + esc(M.index_snapshot) + " · generated by <code>" +
+    esc(M.generated_by) + "</code> · this is a research aid, not an official record " +
+    "of the court.";
+
+  // ---- wiring ------------------------------------------------------------
+  renderFacets($("facets-d"), decisionFacets, "d", renderDecisions);
+  renderFacets($("facets-a"), appealFacets, "a", renderAppeals);
+  ["q", "sort"].forEach((id) => $(id).addEventListener("input", renderDecisions));
+  ["qa", "sorta"].forEach((id) => $(id).addEventListener("input", renderAppeals));
+
+  function selectTab(which) {
+    const dec = which === "decisions";
+    $("tab-decisions").setAttribute("aria-selected", dec);
+    $("tab-appeals").setAttribute("aria-selected", !dec);
+    $("panel-decisions").classList.toggle("hidden", !dec);
+    $("panel-appeals").classList.toggle("hidden", dec);
+  }
+  $("tab-decisions").onclick = () => selectTab("decisions");
+  $("tab-appeals").onclick = () => selectTab("appeals");
+
+  renderDecisions();
+  renderAppeals();
+})();
+</script>
+</body>
+</html>
